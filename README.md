@@ -90,12 +90,12 @@ mejor). Con 108 segmentos casi todo acierta en el top 5, así que la métrica qu
 | Script | Resultado |
 |---|---|
 | `02` contexto | Acierto@1: segmento suelto 95,1 % · tramo de 80 s 93,9 % · voyage-context-4 98,8 %, con el código de tiempo exacto del segmento |
-| `03` autoEmbed | Índice vectorizado por Atlas en 68 s; un segmento insertado sin vector aparece en las búsquedas en ~3 s; acierto@1 95,1 % (igual que vectorizando en la aplicación) |
-| `04` rerank | Acierto@1 de la híbrida: 87,8 % → 95,1 % (rerank-3-lite) · 96,3 % (rerank-3) · 97,6 % (rerank-2.5), ~185 ms por consulta. `$rerank` nativo funcionando en la misma agregación |
+| `03` autoEmbed | Índice vectorizado por Atlas en 68 s; un segmento insertado sin vector aparece en las búsquedas en menos de 3 s; acierto@1 95,1 % (igual que vectorizando en la aplicación) |
+| `04` rerank | Acierto@1 de la híbrida: 87,8 % → 95,1 % (rerank-3-lite) · 96,3 % (rerank-3) · 97,6 % (rerank-2.5), con menos de 200 ms por consulta. `$rerank` nativo funcionando en la misma agregación |
 | `05` Atlas Search | Sobre el minutado manual, el tesauro y las erratas suben la búsqueda léxica de 50 % a 66,7 % (acierto@1 en consultas de tesauro, jerga y erratas); la híbrida 2:1 con tesauro iguala a la semántica (92,7 %) |
 | `07` multimodal | Texto → imagen sin ningún texto asociado a las imágenes: acierto@1 83,3 %, acierto@3 100 %; consultas en español, inglés y catalán; vídeo MP4 vectorizado y recuperado entre los fotogramas |
 | `08` cuantización | Con cuantización `binary` del índice (rescoring con los float32 en disco) se mantiene el 95,1 % de acierto@1 con 1/24 de la RAM: 380 M de vectores de 1024 dimensiones caben en ~65 GB en lugar de ~1,6 TB. BinData float32 ocupa 3,2 veces menos que un array |
-| `09` nano local | Consultas con voyage-4-nano en local (45 ms frente a ~135 ms por API) sobre un archivo vectorizado con voyage-4-large: 93,9 % de acierto@1, frente al 86,6 % de nano con nano |
+| `09` nano local | Consultas con voyage-4-nano en local (~45 ms frente a 125-150 ms por API) sobre un archivo vectorizado con voyage-4-large: 93,9 % de acierto@1, frente al 86,6 % de nano con nano |
 
 ## Usar vuestros datos
 

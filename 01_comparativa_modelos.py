@@ -220,7 +220,8 @@ def main() -> None:
         filas_mrr.append(fila_mrr)
         detalle[nombre] = rankings
 
-    print(f"\nAcierto@{args.k} (% de consultas con el segmento correcto entre los {args.k} primeros):\n")
+    posicion = "en primera posición" if args.k == 1 else f"entre los {args.k} primeros"
+    print(f"\nAcierto@{args.k} (% de consultas con el segmento correcto {posicion}):\n")
     imprimir_tabla(["Modelo", "Vectorización"] + [c[0] for c in columnas], filas, columnas_texto=1)
     print("\nMRR@10 (premia que el correcto salga cuanto más arriba mejor):\n")
     imprimir_tabla(["Modelo"] + [c[0] for c in columnas], filas_mrr, columnas_texto=1)
