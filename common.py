@@ -234,6 +234,23 @@ def asegurar_indice(col, base: str, definicion: dict, tipo: str = "search") -> s
     return nombre
 
 
+def sincronizar(col, docs: list[dict]) -> None:
+    """Inserta o reemplaza los documentos por _id y borra los que sobran, sin vaciar nunca la colección.
+
+    Los índices de búsqueda se actualizan de forma asíncrona: si se vaciara y recargara la colección, una
+    consulta lanzada justo después vería el índice a medias. Reemplazando documento a documento, cada
+    consulta ve la versión anterior o la nueva, nunca un hueco. Los documentos sin _id reciben uno estable,
+    derivado de su contenido.
+    """
+    from pymongo import ReplaceOne
+
+    for d in docs:
+        d.setdefault("_id", hashlib.sha1(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:12])
+    if docs:
+        col.bulk_write([ReplaceOne({"_id": d["_id"]}, d, upsert=True) for d in docs])
+    col.delete_many({"_id": {"$nin": [d["_id"] for d in docs]}})
+
+
 def indice_existente(col, base: str) -> str:
     """Nombre del índice creado por asegurar_indice (p. ej. por 01_comparativa_modelos.py) para reutilizarlo."""
     patron = re.compile(rf"^{re.escape(base)}_[0-9a-f]{{6}}$")

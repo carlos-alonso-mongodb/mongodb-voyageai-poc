@@ -11,7 +11,9 @@ audiovisual eso significa buscar en los fotogramas clave aunque nadie los haya m
   3. Texto -> imagen: consultas en español, inglés y catalán (evaluadas con su verdad-terreno).
   4. Imagen -> imagen: "buscar planos parecidos a este".
   5. Búsqueda unificada: una sola $vectorSearch devuelve segmentos de minutado y fotogramas.
-  6. (Opcional) Vídeo: python 07_multimodal.py --video clip.mp4 --programa DANA24
+  6. Entrada intercalada: el fotograma y el resumen de su programa en UN solo vector, frente a la imagen
+     sola y al texto solo; y lo que cuesta cada fotograma según su resolución (count_usage).
+  7. (Opcional) Vídeo: python 07_multimodal.py --video clip.mp4 --programa DANA24
      (MP4 de hasta 20 MB; con ffmpeg instalado el SDK lo optimiza: pip install "voyageai[video]")
 
 Las imágenes no se guardan en el repositorio: se descargan al ejecutar y se conserva su autor y licencia.
@@ -120,11 +122,45 @@ def main() -> None:
     # 5. Búsqueda unificada ---------------------------------------------------------------------------
     pregunta = "coches destrozados por el agua y el barro"
     print(f"\n5. Una sola $vectorSearch sobre minutado + fotogramas: «{pregunta}»")
-    for d in buscar(embeber(vo, [[pregunta]], "query")[0], 5):
+    for d in buscar(embeber(vo, [[pregunta]], "query")[0], 5, {"tipo": {"$in": ["segmento", "fotograma"]}}):
         detalle = d.get("archivo") or f"{d['tc_in']} {d.get('texto', '')[:70]}..."
         print(f"   {d['score']:.3f} [{d['tipo']:9s}] {d['_id']}: {detalle}")
 
-    # 6. Vídeo (opcional) ------------------------------------------------------------------------------
+    # 6. Fotograma + texto en un solo vector (entrada intercalada) -----------------------------------------
+    resumen = {p["_id"]: p["resumen"] for p in cargar_archivo()[0]}
+    variantes = {
+        "fotograma_resumen": ("Resumen del programa + imagen (1 vector)",
+                              [[resumen[f["programa_id"]], im] for f, im in zip(fotogramas, imagenes)]),
+        "resumen": ("Solo el resumen del programa (texto)", [[resumen[f["programa_id"]]] for f in fotogramas]),
+    }
+    for tipo, (_, entradas) in variantes.items():
+        vectores = embeber(vo, entradas, "document")
+        col.bulk_write([ReplaceOne({"_id": f"{f['id']}·{tipo}"}, {
+            "_id": f"{f['id']}·{tipo}", "tipo": tipo, "fotograma": f["id"], "programa_id": f["programa_id"],
+            "archivo": f["archivo"], "emb": a_bindata(v)}, upsert=True) for f, v in zip(fotogramas, vectores)])
+    for _ in range(60):  # el índice incorpora los documentos nuevos de forma asíncrona
+        if all(len(buscar(v_q[0], 20, {"tipo": t})) == len(fotogramas) for t in variantes):
+            break
+        time.sleep(2)
+    filas = []
+    for nombre, tipo in [("Solo la imagen", "fotograma"), *[(n, t) for t, (n, _) in variantes.items()][::-1]]:
+        rk = {q["id"]: [d.get("fotograma", d["_id"]) for d in buscar(v, 10, {"tipo": tipo})]
+              for q, v in zip(consultas, v_q)}
+        r = evaluar(rk, consultas, 3)
+        filas.append([nombre, pct(r["acierto@1"]), pct(r["acierto@3"]), pct(r["mrr@10"])])
+    print(f"\n6. Entrada intercalada: texto e imagen en un solo vector ({len(consultas)} consultas texto -> fotograma)")
+    imprimir_tabla(["Qué se vectoriza de cada fotograma", "Acierto@1", "Acierto@3", "MRR@10"], filas)
+    print("   Un solo vector por fotograma reúne lo que se ve y su contexto: mejor que cada parte por separado y\n"
+          "   con la mitad de vectores en el índice que guardar imagen y texto por separado.")
+    muestra = imagenes[0]
+    print("   Tokens por fotograma según su resolución (count_usage, antes de enviar nada):")
+    for ancho in (muestra.width, 640, 384):
+        im = muestra.resize((ancho, round(ancho * muestra.height / muestra.width)))
+        uso = vo.count_usage([[resumen[fotogramas[0]["programa_id"]], im]], model=MODELO)
+        print(f"     {im.width}x{im.height}: {uso['image_pixels']:>9,} píxeles + {uso['text_tokens']} tokens de texto "
+              f"= {uso['total_tokens']:>5,} tokens".replace(",", "."))
+
+    # 7. Vídeo (opcional) ------------------------------------------------------------------------------
     if args.video:
         from voyageai.video_utils import Video
 
@@ -136,7 +172,7 @@ def main() -> None:
         vid_id = f"VID-{args.programa or 'X'}-{hashlib.sha1(args.video.encode()).hexdigest()[:6]}"
         col.replace_one({"_id": vid_id}, {"_id": vid_id, "tipo": "video", "programa_id": args.programa,
                                           "archivo": args.video, "emb": a_bindata(r.embeddings[0])}, upsert=True)
-        print(f"\n6. Vídeo {args.video} vectorizado ({modo}, {r.total_tokens} tokens) y guardado como {vid_id}")
+        print(f"\n7. Vídeo {args.video} vectorizado ({modo}, {r.total_tokens} tokens) y guardado como {vid_id}")
         if args.consulta_video:
             qv = embeber(vo, [[args.consulta_video]], "query")[0]
             for _ in range(30):  # Atlas indexa el documento nuevo en segundos

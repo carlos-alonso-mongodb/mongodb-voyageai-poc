@@ -6,9 +6,12 @@ El informe plantea "el reordenado con GPU". Con Voyage AI el reranker es un serv
 no hay GPU que comprar ni que dimensionar.
 
   1. Compara sin reordenar, rerank-3-lite, rerank-3 y rerank-2.5 sobre la búsqueda híbrida
-     (acierto, MRR y latencia por consulta).
-  2. Prueba la etapa nativa $rerank (preview), que reordena dentro de la propia agregación de MongoDB,
-     justo después de $rankFusion. Debe activarla un Project Owner en Project Settings > Native Reranking.
+     (acierto, MRR y latencia por consulta). rerank-2.5 está en Legacy desde septiembre de 2026 y se
+     retira en septiembre de 2027: rerank-3 es su sustituto.
+  2. Prueba la etapa nativa $rerank (GA desde septiembre de 2026), que reordena dentro de la propia
+     agregación de MongoDB, justo después de $rankFusion. Se activa en Project Settings > Native Reranking.
+     Todavía no admite fijar la geografía: si el contenido debe procesarse en la UE, usad el apartado 1
+     con la clave europea.
   3. Enseña el reordenado con instrucciones: el mismo reranker prioriza lo que pide el documentalista
      ("prioriza declaraciones", "solo material anterior a 2000"...) sin reentrenar nada.
 
@@ -85,7 +88,7 @@ def main() -> None:
         print("   Recuperación, fusión híbrida y reordenado en UNA sola consulta a la base de datos.")
     except OperationFailure as e:
         print(f"   $rerank no disponible en este proyecto ({str(e)[:160]}).\n"
-              "   -> Un Project Owner puede activarlo en Atlas: Project Settings > Native Reranking (preview).\n"
+              "   -> Un Project Owner puede activarlo en Atlas: Project Settings > Native Reranking.\n"
               "   -> Mientras tanto, el reordenado por API (apartado 1) da el mismo resultado.")
 
     # 3. Instrucciones -------------------------------------------------------------------------------

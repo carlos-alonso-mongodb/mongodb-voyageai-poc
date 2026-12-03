@@ -22,5 +22,11 @@
     {"mappingType": "equivalent", "synonyms": ["total", "declaraciones", "testimonio"]},
     {"mappingType": "equivalent", "synonyms": ["aéreas", "imágenes aéreas", "vista aérea"]},
     {"mappingType": "equivalent", "synonyms": ["gc", "guardia civil"]}
+  ],
+  "_jerarquia": "Términos genéricos y sus específicos (relación TG/TE de un tesauro documental). 11_consultas_documentalistas.py los carga como sinónimos explícitos, de un solo sentido: buscar el genérico encuentra los específicos, pero buscar un específico no trae los demás.",
+  "jerarquia": [
+    {"generico": "catástrofe natural", "especificos": ["terremoto", "seísmo", "erupción", "volcán", "lava", "inundación", "riada", "desbordamiento", "nevada", "borrasca", "temporal", "incendio forestal", "incendio", "dana", "gota fría"]},
+    {"generico": "deporte", "especificos": ["fútbol", "gol", "selección", "juegos olímpicos", "olímpico", "atletismo", "estadio", "mundial", "eurocopa"]},
+    {"generico": "emergencias", "especificos": ["rescate", "evacuación", "desalojo", "bomberos", "ume", "protección civil", "guardia civil"]}
   ]
 }
