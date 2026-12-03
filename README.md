@@ -51,7 +51,7 @@ que carga el `01`; los demás crean la suya). Cada script explica en su cabecera
 | `02_contexto.py` | ¿Frase o tramo? Segmento suelto, tramo de 80 s, segmento + título y **voyage-context-4** | Embeddings contextualizados |
 | `03_autoembedding.py` | Búsqueda semántica **sin código de vectorización**: MongoDB vectoriza al insertar y al consultar | Automated Embedding |
 | `04_rerank.py` | rerank-3-lite, rerank-3 y rerank-2.5 (en Legacy desde septiembre de 2026); la etapa **`$rerank` nativa**; instrucciones al reranker | Reordenado por API y nativo |
-| `05_tesauro_y_busqueda_lexica.py` | Atlas Search para documentalistas: tesauro, analizador a medida, erratas, resaltado, facetas, prefiltro léxico y `$scoreFusion` | Atlas Search |
+| `05_tesauro_y_busqueda_lexica.py` | Atlas Search para documentalistas: tesauro, analizador a medida, erratas, resaltado, facetas, prefiltro léxico (*preview*) y `$scoreFusion` | Atlas Search |
 | `06_grafo_graphlookup.py` | GraphRAG en la propia base de datos: jerarquía geográfica, taxonomía de sucesos y «ver también» | `$graphLookup` + `$vectorSearch` |
 | `07_multimodal.py` | Buscar dentro de imágenes y vídeo, con texto o con otra imagen; fotograma y texto en **un solo vector** (entrada intercalada) | voyage-multimodal-3.5 |
 | `08_cuantizacion.py` | Calidad frente a memoria: Matryoshka, int8, binario, BinData y calculadora de RAM | Cuantización |
@@ -122,7 +122,7 @@ Basta con sustituir los ficheros de `data/` y volver a ejecutar:
 | Capacidad | Requisito |
 |---|---|
 | `$rankFusion` / `$scoreFusion` | MongoDB 8.0+ / 8.3+ (el clúster de la POC tiene 9.0). También en despliegues propios |
-| Automated Embedding (`03`) | Atlas. En M10/M20 la documentación pide autoescalado de almacenamiento con tamaño máximo M30 o superior. Se factura en Atlas y no necesita clave de API. En despliegues propios está en *preview* |
+| Automated Embedding (`03`) | Atlas (GA desde agosto de 2026; la inferencia en la UE, en *preview*). En M10/M20 la documentación pide autoescalado de almacenamiento con tamaño máximo M30 o superior. Se factura en Atlas y no necesita clave de API. En despliegues propios está en *preview* |
 | `$rerank` nativo (`04`) | Atlas, MongoDB 8.3+. GA desde septiembre de 2026; se activa en el ajuste *Native Reranking* del proyecto. Si no está disponible, el script usa el reordenado por API, que da el mismo resultado |
 | Búsqueda anidada (`10`) | Solo Atlas (mongot autogestionado no admite `nestedRoot`). GA desde junio de 2026; cuantización `scalar` o ninguna (la `binary` aún no); cada programa, con sus segmentos y vectores, debe caber en los 16 MB de un documento. `returnScope` y `$meta: "searchRootDocumentId"`: MongoDB 8.3+ y `storedSource` en el campo `embeddedDocuments` |
 | `$scoreFusion` con expresión (`12`) | MongoDB 8.3+. La expresión puede usar campos del documento (probado en 9.0.9) |

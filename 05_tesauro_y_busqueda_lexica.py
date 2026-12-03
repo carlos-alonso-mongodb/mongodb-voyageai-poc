@@ -12,8 +12,8 @@ La columna más baja del informe es "Híbrida (manual)": el minutado manual es t
   2. Tolerancia a erratas (fuzzy) en la misma consulta.
   3. Resaltado (highlight) de los fragmentos que coinciden.
   4. Facetas ($searchMeta) para navegar el archivo por género, serie, año y lugar.
-  5. Prefiltro léxico de la búsqueda vectorial: "lo semánticamente parecido a X, pero solo segmentos
-     con declaraciones (TOTAL)".
+  5. Prefiltro léxico de la búsqueda vectorial (operador vectorSearch dentro de $search, en preview
+     desde noviembre de 2025): "lo semánticamente parecido a X, pero solo segmentos con declaraciones (TOTAL)".
   6. Evaluación sobre el minutado manual: solo léxica (con y sin tesauro/erratas), solo semántica y
      fusiones híbridas $rankFusion (1:1 y 2:1) y $scoreFusion (puntuación normalizada y ponderada).
 
