@@ -1,0 +1,213 @@
+{
+ "_descripcion": "Fotogramas de ejemplo: fotografías reales de Wikimedia Commons con licencia libre (CC BY / CC BY-SA), que hacen el papel de fotogramas clave del archivo. No se incluyen en el repositorio: el script las descarga al ejecutarse y guarda autor y licencia junto a cada vector.",
+ "fotogramas": [
+  {
+   "id": "IMG-FIL21-1",
+   "programa_id": "FIL21",
+   "archivo": "File:10-gran-nevada-en-Madrid-9-1-2021-Web.jpg",
+   "autor": "Carmelo Peciña",
+   "licencia": "CC BY-SA 2.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/10-gran-nevada-en-Madrid-9-1-2021-Web.jpg/960px-10-gran-nevada-en-Madrid-9-1-2021-Web.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:10-gran-nevada-en-Madrid-9-1-2021-Web.jpg"
+  },
+  {
+   "id": "IMG-FIL21-2",
+   "programa_id": "FIL21",
+   "archivo": "File:1-gran-nevada-en-Madrid-9-1-2021-Web.jpg",
+   "autor": "Carmelo Peciña",
+   "licencia": "CC BY-SA 2.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/1-gran-nevada-en-Madrid-9-1-2021-Web.jpg/960px-1-gran-nevada-en-Madrid-9-1-2021-Web.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:1-gran-nevada-en-Madrid-9-1-2021-Web.jpg"
+  },
+  {
+   "id": "IMG-FIL21-3",
+   "programa_id": "FIL21",
+   "archivo": "File:10 enero 2021, gran nevada en Madrid por la tormerta Filomena, Planetario.jpg",
+   "autor": "Malopez 21",
+   "licencia": "CC BY-SA 4.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/10_enero_2021%2C_gran_nevada_en_Madrid_por_la_tormerta_Filomena%2C_Planetario.jpg/960px-10_enero_2021%2C_gran_nevada_en_Madrid_por_la_tormerta_Filomena%2C_Planetario.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:10_enero_2021,_gran_nevada_en_Madrid_por_la_tormerta_Filomena,_Planetario.jpg"
+  },
+  {
+   "id": "IMG-PALMA21-1",
+   "programa_id": "PALMA21",
+   "archivo": "File:2021 La Palma eruption 11.jpg",
+   "autor": "Eduardo Robaina",
+   "licencia": "CC BY-SA 3.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/2021_La_Palma_eruption_11.jpg/960px-2021_La_Palma_eruption_11.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2021_La_Palma_eruption_11.jpg"
+  },
+  {
+   "id": "IMG-PALMA21-2",
+   "programa_id": "PALMA21",
+   "archivo": "File:2021 La Palma eruption 3.jpg",
+   "autor": "Eduardo Robaina",
+   "licencia": "CC BY-SA 3.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/2021_La_Palma_eruption_3.jpg/960px-2021_La_Palma_eruption_3.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2021_La_Palma_eruption_3.jpg"
+  },
+  {
+   "id": "IMG-PALMA21-3",
+   "programa_id": "PALMA21",
+   "archivo": "File:2021 La Palma eruption 4.jpg",
+   "autor": "Eduardo Robaina",
+   "licencia": "CC BY-SA 3.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/2021_La_Palma_eruption_4.jpg/960px-2021_La_Palma_eruption_4.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2021_La_Palma_eruption_4.jpg"
+  },
+  {
+   "id": "IMG-DANA24-1",
+   "programa_id": "DANA24",
+   "archivo": "File:DANA Alfafar coches.jpg",
+   "autor": "Pabloruizmasia",
+   "licencia": "CC BY-SA 4.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/DANA_Alfafar_coches.jpg/960px-DANA_Alfafar_coches.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:DANA_Alfafar_coches.jpg"
+  },
+  {
+   "id": "IMG-DANA24-2",
+   "programa_id": "DANA24",
+   "archivo": "File:DANA Alfafar.jpg",
+   "autor": "Pabloruizmasia",
+   "licencia": "CC BY-SA 4.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/DANA_Alfafar.jpg/960px-DANA_Alfafar.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:DANA_Alfafar.jpg"
+  },
+  {
+   "id": "IMG-PRESTIGE02-1",
+   "programa_id": "PRESTIGE02",
+   "archivo": "File:ChapapoteOsCastrospeq.JPG",
+   "autor": "Agremon (Wikipedia en gallego)",
+   "licencia": "CC BY-SA 2.1 es",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/ChapapoteOsCastrospeq.JPG",
+   "pagina": "https://commons.wikimedia.org/wiki/File:ChapapoteOsCastrospeq.JPG"
+  },
+  {
+   "id": "IMG-PRESTIGE02-2",
+   "programa_id": "PRESTIGE02",
+   "archivo": "File:Arca sweeping arm 2.jpg",
+   "autor": "Aboschrambaldi",
+   "licencia": "CC BY-SA 4.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Arca_sweeping_arm_2.jpg/960px-Arca_sweeping_arm_2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Arca_sweeping_arm_2.jpg"
+  },
+  {
+   "id": "IMG-LORCA11-1",
+   "programa_id": "LORCA11",
+   "archivo": "File:Edificio dañado terremoto de Lorca.jpg",
+   "autor": "Awuachumele",
+   "licencia": "CC BY-SA 3.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Edificio_da%C3%B1ado_terremoto_de_Lorca.jpg/960px-Edificio_da%C3%B1ado_terremoto_de_Lorca.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edificio_da%C3%B1ado_terremoto_de_Lorca.jpg"
+  },
+  {
+   "id": "IMG-LORCA11-2",
+   "programa_id": "LORCA11",
+   "archivo": "File:Hundimiento de la iglesia de Santiago tras el terremoto de Lorca.jpg",
+   "autor": "antonio periago",
+   "licencia": "CC BY-SA 2.0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Hundimiento_de_la_iglesia_de_Santiago_tras_el_terremoto_de_Lorca.jpg/960px-Hundimiento_de_la_iglesia_de_Santiago_tras_el_terremoto_de_Lorca.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hundimiento_de_la_iglesia_de_Santiago_tras_el_terremoto_de_Lorca.jpg"
+  },
+  {
+   "id": "IMG-LORCA11-3",
+   "programa_id": "LORCA11",
+   "archivo": "File:Derribo de un edificio (terremoto de Lorca).JPG",
+   "autor": "Spider pig",
+   "licencia": "CC BY 2.5 es",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Derribo_de_un_edificio_%28terremoto_de_Lorca%29.JPG/960px-Derribo_de_un_edificio_%28terremoto_de_Lorca%29.JPG",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Derribo_de_un_edificio_(terremoto_de_Lorca).JPG"
+  }
+ ],
+ "consultas": [
+  {
+   "id": "M01",
+   "consulta": "calle nevada con coches cubiertos de nieve",
+   "relevantes": [
+    "IMG-FIL21-1",
+    "IMG-FIL21-2"
+   ]
+  },
+  {
+   "id": "M02",
+   "consulta": "humo y lava cerca de las casas",
+   "relevantes": [
+    "IMG-PALMA21-1",
+    "IMG-PALMA21-2",
+    "IMG-PALMA21-3"
+   ]
+  },
+  {
+   "id": "M03",
+   "consulta": "coches amontonados en una calle tras una riada",
+   "relevantes": [
+    "IMG-DANA24-1"
+   ]
+  },
+  {
+   "id": "M04",
+   "consulta": "fachada agrietada por un terremoto",
+   "relevantes": [
+    "IMG-LORCA11-1"
+   ]
+  },
+  {
+   "id": "M05",
+   "consulta": "interior de una iglesia derrumbada",
+   "relevantes": [
+    "IMG-LORCA11-2"
+   ]
+  },
+  {
+   "id": "M06",
+   "consulta": "pies manchados de chapapote",
+   "relevantes": [
+    "IMG-PRESTIGE02-1"
+   ]
+  },
+  {
+   "id": "M07",
+   "consulta": "máquina recogiendo petróleo derramado en el mar",
+   "relevantes": [
+    "IMG-PRESTIGE02-2"
+   ]
+  },
+  {
+   "id": "M08",
+   "consulta": "excavadora demoliendo un edificio dañado",
+   "relevantes": [
+    "IMG-LORCA11-3"
+   ]
+  },
+  {
+   "id": "M09",
+   "consulta": "barro y coches destrozados después de una inundación",
+   "relevantes": [
+    "IMG-DANA24-1",
+    "IMG-DANA24-2"
+   ]
+  },
+  {
+   "id": "M10",
+   "consulta": "snow-covered street with parked cars",
+   "relevantes": [
+    "IMG-FIL21-1",
+    "IMG-FIL21-2"
+   ]
+  },
+  {
+   "id": "M11",
+   "consulta": "cotxes amuntegats després de la riuada",
+   "relevantes": [
+    "IMG-DANA24-1"
+   ]
+  },
+  {
+   "id": "M12",
+   "consulta": "planetario cubierto de nieve al atardecer",
+   "relevantes": [
+    "IMG-FIL21-3"
+   ]
+  }
+ ]
+}

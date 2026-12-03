@@ -1,0 +1,26 @@
+{
+  "_descripcion": "Tesauro de ejemplo para Atlas Search (colección de sinónimos). Recoge equivalencias que usan los documentalistas: terminología, jerga de minutado (PG, GPG, TOTAL...) y variantes. Atlas Search lo aplica en tiempo de consulta sin reindexar: basta con insertar/editar documentos en la colección de sinónimos.",
+  "sinonimos": [
+    {"mappingType": "equivalent", "synonyms": ["apagón", "blackout", "apagão", "cero eléctrico"]},
+    {"mappingType": "equivalent", "synonyms": ["chapapote", "fuel", "petróleo", "marea negra"]},
+    {"mappingType": "equivalent", "synonyms": ["pebetero", "llama olímpica"]},
+    {"mappingType": "equivalent", "synonyms": ["dana", "gota fría", "depresión aislada en niveles altos"]},
+    {"mappingType": "equivalent", "synonyms": ["ume", "unidad militar de emergencias", "militares"]},
+    {"mappingType": "equivalent", "synonyms": ["terremoto", "seísmo", "sismo", "temblor"]},
+    {"mappingType": "equivalent", "synonyms": ["lava", "colada", "magma"]},
+    {"mappingType": "equivalent", "synonyms": ["incendio", "fuego", "llamas"]},
+    {"mappingType": "equivalent", "synonyms": ["pasajeros", "viajeros"]},
+    {"mappingType": "equivalent", "synonyms": ["aves", "pájaros"]},
+    {"mappingType": "equivalent", "synonyms": ["la roja", "selección española", "selección"]},
+    {"mappingType": "equivalent", "synonyms": ["cobi", "mascota olímpica"]},
+    {"mappingType": "equivalent", "synonyms": ["curro", "mascota de la expo"]},
+    {"mappingType": "equivalent", "synonyms": ["vulcanólogos", "científicos"]},
+    {"mappingType": "equivalent", "synonyms": ["pg", "plano general"]},
+    {"mappingType": "equivalent", "synonyms": ["gpg", "gran plano general"]},
+    {"mappingType": "equivalent", "synonyms": ["pm", "plano medio"]},
+    {"mappingType": "equivalent", "synonyms": ["pd", "plano detalle"]},
+    {"mappingType": "equivalent", "synonyms": ["total", "declaraciones", "testimonio"]},
+    {"mappingType": "equivalent", "synonyms": ["aéreas", "imágenes aéreas", "vista aérea"]},
+    {"mappingType": "equivalent", "synonyms": ["gc", "guardia civil"]}
+  ]
+}
